@@ -1,0 +1,29 @@
+{
+  "name": "innovyne-backend",
+  "version": "1.0.0",
+  "description": "Backend API for InnoVyne data table app",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "csv-parse": "^6.1.0",
+    "danfojs-node": "^1.2.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^6.15.0",
+    "simple-statistics": "^7.8.8"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^1.4.11",
+    "@types/node": "^20.10.5",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
