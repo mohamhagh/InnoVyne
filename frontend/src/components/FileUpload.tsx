@@ -25,8 +25,16 @@ const FileUpload: React.FC<FileUploadProps> = ({ onDataLoaded }) => {
         df = await dfd.readCSV(file);
         parsedData = await dfd.toJSON(df);
       } else if(file.name.endsWith('.json')){
-        df = await dfd.readJSON(file) as dfd.DataFrame;
-        parsedData = await dfd.toJSON(df);
+        const text = await file.text()
+        const json = JSON.parse(text);
+        if (Array.isArray(json)) {
+          parsedData = json
+        } else if (json.data && Array.isArray(json.data)) {
+          parsedData = json.data;
+        } else {
+          throw new Error('Invalid JSON format. Expected an array or object with a "data" array.');
+        }
+        df = await new dfd.DataFrame(parsedData)
       } else {
         throw new Error('Unsupported file type. Please upload a CSV or JSON file.');
       }
